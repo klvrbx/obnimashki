@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffb3c6">
+<title>Обнимашки — для двоих</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body { min-height: 100%; }
+
+  body {
+    font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+    background:
+      radial-gradient(ellipse 80% 55% at 15% -5%, #ffe3ec 0%, transparent 60%),
+      radial-gradient(ellipse 70% 50% at 90% 105%, #ffd6e0 0%, transparent 60%),
+      linear-gradient(165deg, #fff0f4 0%, #ffe4ec 45%, #ffd9e4 100%);
+    color: #6b2d40;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 22px 16px calc(26px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- фоновые сердечки ---------- */
+  .bg-hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .bg-hearts svg {
+    position: absolute;
+    opacity: .35;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(12vh) rotate(-8deg); }
+    50%  { transform: translateY(-4vh) rotate(10deg); }
+    100% { transform: translateY(-90vh) rotate(-6deg); }
+  }
+
+  .wrap { position: relative; z-index: 1; width: 100%; max-width: 380px; display: flex; flex-direction: column; align-items: center; }
+
+  header { text-align: center; margin-bottom: 14px; }
+  h1 {
+    font-family: "Comfortaa", "Nunito", sans-serif;
+    font-size: clamp(30px, 8vw, 40px);
+    font-weight: 700;
+    letter-spacing: .5px;
+    background: linear-gradient(90deg, #e75480, #ff6b9d, #e75480);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 10px rgba(231, 84, 128, .25));
+  }
+  .subtitle { margin-top: 4px; font-size: 15px; font-weight: 700; color: #b0607c; }
+
+  /* ---------- сцена ---------- */
+  .card {
+    width: 100%;
+    background: rgba(255, 255, 255, .55);
+    border: 2px solid rgba(255, 255, 255, .9);
+    border-radius: 32px;
+    box-shadow: 0 18px 45px rgba(219, 112, 147, .28), inset 0 1px 0 #fff;
+    backdrop-filter: blur(6px);
+    padding: 10px 10px 6px;
+  }
+
+  .stage { position: relative; border-radius: 24px; overflow: hidden; cursor: pointer; }
+  .scene { display: block; width: 100%; height: auto; }
+
+  .burst-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .burst-heart { position: absolute; width: 26px; height: 26px; will-change: transform, opacity; }
+  .burst-heart svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 5px rgba(231,84,128,.4)); }
+
+  /* имена */
+  .names {
+    display: grid;
+    grid-template-columns: 1fr 34px 1fr;
+    align-items: center;
+    padding: 2px 6px 8px;
+  }
+  .names .mini-heart { justify-self: center; opacity: .85; }
+  .name-field { text-align: center; }
+  .name-input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: "Comfortaa", sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #8a3a56;
+    text-align: center;
+    outline: none;
+    border-bottom: 2px dashed transparent;
+    padding: 2px 0 3px;
+    transition: border-color .2s;
+    cursor: text;
+  }
+  .name-input:hover, .name-input:focus { border-bottom-color: #ffb3c6; }
+  .name-input::placeholder { color: #d69aab; }
+  .hint { font-size: 11.5px; font-weight: 700; color: #c08498; margin-top: 1px; }
+
+  /* ---------- кнопка ---------- */
+  .hug-btn {
+    margin-top: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    cursor: pointer;
+    font-family: "Comfortaa", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    padding: 16px 52px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff8fae 0%, #f4537f 55%, #e75480 100%);
+    box-shadow: 0 10px 26px rgba(244, 83, 127, .45), inset 0 2px 0 rgba(255,255,255,.45), inset 0 -3px 0 rgba(160,30,70,.35);
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    user-select: none;
+  }
+  .hug-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+  .hug-btn:active, .hug-btn.pressed { transform: scale(.95); box-shadow: 0 4px 14px rgba(244,83,127,.4), inset 0 2px 0 rgba(255,255,255,.4); }
+  .hug-btn svg { width: 28px; height: 28px; flex: none; }
+  .hug-btn:focus-visible { outline: 3px solid #ff8fae; outline-offset: 3px; }
+
+  /* ---------- счётчик ---------- */
+  .counter {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    background: rgba(255,255,255,.75);
+    border: 2px solid #ffd3df;
+    border-radius: 22px;
+    padding: 12px 34px 10px;
+    box-shadow: 0 8px 22px rgba(219,112,147,.18);
+    min-width: 230px;
+  }
+  .counter-label { font-size: 13px; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; color: #cc7d96; }
+  .counter-value {
+    font-family: "Comfortaa", sans-serif;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: #e75480;
+    display: inline-block;
+  }
+  .counter-value.pop { animation: pop .45s cubic-bezier(.34,1.8,.64,1); }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.45) rotate(-3deg); }
+    100% { transform: scale(1); }
+  }
+  .phrase {
+    margin-top: 12px;
+    min-height: 22px;
+    text-align: center;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #a04a67;
+    transition: opacity .25s;
+    padding: 0 10px;
+  }
+  .reset-btn {
+    margin-top: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #cfa0ae;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
+  .reset-btn:hover { color: #b0607c; }
+
+  /* ---------- выбор роли и общий счётчик для двоих ---------- */
+  .role-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    margin-bottom: 12px;
+    background: rgba(255,255,255,.65);
+    border: 2px solid #ffd3df;
+    padding: 6px;
+    border-radius: 999px;
+    box-shadow: 0 8px 22px rgba(219,112,147,.18);
+  }
+  .role-switch .role-label { font-size: 13px; font-weight: 900; color: #b0607c; margin-left: 10px; letter-spacing: .5px; }
+  .role-btn {
+    flex: 1;
+    border: none;
+    cursor: pointer;
+    font-family: "Comfortaa", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 9px 10px;
+    border-radius: 999px;
+    background: transparent;
+    color: #a04a67;
+    transition: background .2s, color .2s, transform .1s;
+  }
+  .role-btn:active { transform: scale(.96); }
+  .role-btn.active {
+    background: linear-gradient(135deg, #ff8fae, #f4537f);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(244,83,127,.4);
+  }
+
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; width: 100%; }
+  .stat {
+    background: rgba(255,255,255,.75);
+    border: 2px solid #ffd3df;
+    border-radius: 18px;
+    padding: 10px 8px 8px;
+    text-align: center;
+    box-shadow: 0 8px 22px rgba(219,112,147,.15);
+  }
+  .stat-label { display: block; font-size: 12px; font-weight: 900; color: #cc7d96; text-transform: uppercase; letter-spacing: 1px; }
+  .stat-value { font-family: "Comfortaa", sans-serif; font-size: 30px; font-weight: 700; line-height: 1.15; color: #e75480; display: inline-block; }
+  .stat-value.pop { animation: pop .45s cubic-bezier(.34,1.8,.64,1); }
+
+  /* ---------- подключение и код пары ---------- */
+  .pair-bar { border-top: 2px dashed #ffd3df; margin-top: 4px; padding: 10px 6px 8px; text-align: center; }
+  .conn { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; font-weight: 800; color: #a04a67; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #ff9f1c; flex: none; }
+  .dot.online { background: #51c878; box-shadow: 0 0 0 4px rgba(81,200,120,.25); }
+  .pair-code { margin-top: 7px; font-size: 13.5px; font-weight: 700; color: #b0607c; }
+  .pair-code b { font-family: "Comfortaa", sans-serif; font-size: 17px; color: #e75480; letter-spacing: 2px; }
+  .small-btn {
+    margin-left: 6px;
+    border: 2px solid #ffb3c6;
+    background: #fff;
+    color: #e75480;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 12px;
+    border-radius: 999px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: transform .1s;
+  }
+  .small-btn:active { transform: scale(.94); }
+  .join-row { margin-top: 9px; display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .join-input {
+    width: 118px;
+    text-align: center;
+    border: 2px solid #ffb3c6;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-family: "Comfortaa", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #8a3a56;
+    text-transform: uppercase;
+    outline: none;
+    background: #fff;
+  }
+  .join-input:focus { border-color: #f4537f; }
+  .pair-hint { font-size: 11.5px; color: #c08498; font-weight: 700; margin-top: 7px; line-height: 1.45; }
+
+  /* ---------- всплывающее уведомление о входящем объятии ---------- */
+  .toast {
+    position: fixed;
+    top: calc(14px + env(safe-area-inset-top));
+    left: 50%;
+    transform: translate(-50%, -110px);
+    z-index: 50;
+    background: linear-gradient(135deg, #ff8fae, #f4537f);
+    color: #fff;
+    font-family: "Comfortaa", sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    box-shadow: 0 12px 30px rgba(244,83,127,.5);
+    transition: transform .45s cubic-bezier(.34,1.5,.64,1);
+    pointer-events: none;
+    max-width: 92vw;
+    text-align: center;
+  }
+  .toast.show { transform: translate(-50%, 0); }
+
+  footer { margin-top: 14px; font-size: 12.5px; font-weight: 700; color: #cf9cae; text-align: center; }
+
+  /* ============================================================
+     АНИМАЦИИ ПЕРСОНАЖЕЙ И СНЕГА (SVG)
+     ============================================================ */
+
+  /* снег */
+  .snowflake { animation: snowfall linear infinite; }
+  @keyframes snowfall {
+    0%   { transform: translate(0px, -25px); }
+    50%  { transform: translate(-14px, 300px); }
+    100% { transform: translate(10px, 630px); }
+  }
+
+  /* сближение при объятии */
+  .move { transition: transform .6s cubic-bezier(.34,1.4,.64,1); }
+  .hugging .move-boy  { transform: translateX(16px); }
+  .hugging .move-girl { transform: translateX(-16px); }
+
+  /* лёгкое покачивание в покое */
+  .bob { animation: bob 3s ease-in-out infinite; }
+  .bob-girl { animation-delay: -1.5s; }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+
+  /* головы: он наклоняется к ней, она — к нему на грудь */
+  .head { transform-box: fill-box; transform-origin: 50% 88%; transition: transform .6s cubic-bezier(.34,1.4,.64,1); }
+  .hugging .head-boy  { transform: rotate(12deg) translate(4px, 7px); }
+  .hugging .head-girl { transform: rotate(-16deg) translate(-8px, 6px); }
+
+  /* хвостик мальчика покачивается */
+  .ponytail { transform-box: fill-box; transform-origin: 86% 32%; animation: sway 3s ease-in-out infinite; }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(6deg); }
+  }
+
+  /* руки */
+  .arm-inner { transform-box: fill-box; transform-origin: 50% 6%; transition: transform .55s cubic-bezier(.34,1.5,.64,1); }
+  .arm-boy-left   { transform: rotate(12deg); }   /* дальняя — опущена */
+  .arm-boy-right  { transform: rotate(-10deg); }  /* ближняя — опущена */
+  .arm-girl-right { transform: rotate(-12deg); }  /* дальняя — опущена */
+  .arm-girl-left  { transform: rotate(10deg); }   /* ближняя — опущена */
+
+  .hugging .arm-boy-left   { transform: rotate(18deg); }
+  .hugging .arm-girl-right { transform: rotate(-18deg); }
+  .hugging .arm-boy-right  { transform: rotate(-38deg); } /* рука на талии девочки */
+  .hugging .arm-girl-left  { transform: rotate(38deg); }  /* рука уходит за спину мальчика */
+
+  /* глаза: обычные -> счастливые закрытые */
+  .eyes-normal, .mouth-normal { transition: opacity .18s; }
+  .eyes-happy, .mouth-happy { opacity: 0; transition: opacity .18s .12s; }
+  .hugging .eyes-normal, .hugging .mouth-normal { opacity: 0; }
+  .hugging .eyes-happy, .hugging .mouth-happy { opacity: 1; }
+
+  /* моргание */
+  .blink { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 4.6s infinite; }
+  @keyframes blink {
+    0%, 93%, 100% { transform: scaleY(1); }
+    95.5% { transform: scaleY(.08); }
+  }
+
+  /* румянец ярче при объятии */
+  .blush { opacity: .4; transition: opacity .4s; }
+  .hugging .blush { opacity: .8; }
+
+  /* большое сердце над головами */
+  .scene-heart { opacity: 0; transition: opacity .3s .1s; transform-box: fill-box; transform-origin: 50% 50%; }
+  .hugging .scene-heart { opacity: 1; animation: beat .55s ease-in-out 3; }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    35% { transform: scale(1.28) rotate(-4deg); }
+    65% { transform: scale(1.12) rotate(3deg); }
+  }
+
+  /* искорки */
+  .sparkles { opacity: 0; transition: opacity .35s .15s; }
+  .hugging .sparkles { opacity: 1; }
+  .sparkles path { transform-box: fill-box; transform-origin: 50% 50%; animation: twinkle 1.1s ease-in-out infinite; }
+  .sparkles path:nth-child(2) { animation-delay: -.35s; }
+  .sparkles path:nth-child(3) { animation-delay: -.7s; }
+  @keyframes twinkle {
+    0%, 100% { transform: scale(.7) rotate(0deg); }
+    50% { transform: scale(1.15) rotate(25deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bob, .ponytail, .blink, .snowflake, .bg-hearts svg { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-hearts" id="bgHearts" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="wrap">
+  <header>
+    <h1>Обнимашки</h1>
+    <p class="subtitle">маленькое приложение для двоих</p>
+  </header>
+
+  <div class="role-switch" role="group" aria-label="Кто ты?">
+    <span class="role-label">Я:</span>
+    <button type="button" class="role-btn" id="roleBoy">Клевер</button>
+    <button type="button" class="role-btn" id="roleGirl">Хейло</button>
+  </div>
+
+  <div class="card">
+    <div class="stage" id="stage" title="Нажми на ребят, чтобы обнять">
+      <svg class="scene" id="scene" viewBox="0 0 480 600" role="img" aria-label="Высокие мальчик с каштановым хвостиком и девочка в очках с чёрными волосами стоят рядом в зимнюю ночь">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#16244a"/>
+            <stop offset=".55" stop-color="#31457c"/>
+            <stop offset="1" stop-color="#5a5484"/>
+          </linearGradient>
+          <radialGradient id="centerGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#9a86c8" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#9a86c8" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffdf8a" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#ffdf8a" stop-opacity="0"/>
+          </radialGradient>
+          <path id="heartPath" d="M0 16 C -3 10 -20 4 -20 -6 C -20 -14 -13 -19 -6 -17 C -2 -16 0 -12 0 -9 C 0 -12 2 -16 6 -17 C 13 -19 20 -14 20 -6 C 20 4 3 10 0 16 Z"/>
+        </defs>
+
+        <!-- ночное небо -->
+        <rect x="0" y="0" width="480" height="600" fill="url(#sky)"/>
+        <g fill="#ffffff" opacity=".75">
+          <circle cx="40" cy="40" r="2"/><circle cx="120" cy="72" r="1.6"/><circle cx="200" cy="36" r="2"/>
+          <circle cx="330" cy="86" r="1.7"/><circle cx="160" cy="122" r="1.4"/><circle cx="392" cy="142" r="1.5"/>
+          <circle cx="62" cy="152" r="1.8"/><circle cx="262" cy="58" r="1.5"/><circle cx="452" cy="180" r="1.6"/>
+        </g>
+        <!-- луна -->
+        <circle cx="418" cy="58" r="17" fill="#f3ead2" opacity=".95"/>
+        <circle cx="412" cy="53" r="3.5" fill="#d8cba6" opacity=".6"/>
+        <circle cx="424" cy="63" r="2.5" fill="#d8cba6" opacity=".6"/>
+        <!-- фиолетовое свечение за парой, как на референсе -->
+        <ellipse cx="240" cy="340" rx="175" ry="195" fill="url(#centerGlow)"/>
+
+        <!-- снег -->
+        <g id="snowLayer"></g>
+
+        <!-- снежные холмы -->
+        <path d="M0 472 Q120 436 240 466 Q360 494 480 462 L480 600 L0 600 Z" fill="#c9dbf5"/>
+        <path d="M0 522 Q170 502 480 526 L480 600 L0 600 Z" fill="#eef5ff"/>
+        <g fill="#ffffff" opacity=".55">
+          <circle cx="70" cy="545" r="3"/><circle cx="150" cy="575" r="2.4"/><circle cx="330" cy="560" r="2.8"/>
+          <circle cx="415" cy="585" r="2.4"/><circle cx="250" cy="588" r="2.2"/>
+        </g>
+
+        <!-- ёлочки в снегу -->
+        <g transform="translate(48,494) scale(.9)">
+          <rect x="-4" y="-16" width="8" height="18" fill="#2a211c"/>
+          <polygon points="-26,0 26,0 0,-34" fill="#26374d"/>
+          <polygon points="-19,-11 19,-11 10,-23 -10,-23" fill="#ffffff" opacity=".92"/>
+          <polygon points="-20,-26 20,-26 0,-54" fill="#2c4059"/>
+          <polygon points="-13,-36 13,-36 7,-46 -7,-46" fill="#ffffff" opacity=".92"/>
+          <polygon points="-14,-47 14,-47 0,-69" fill="#26374d"/>
+          <polygon points="-7,-58 7,-58 0,-69" fill="#ffffff" opacity=".92"/>
+        </g>
+        <g transform="translate(122,486) scale(1.12)">
+          <rect x="-4" y="-16" width="8" height="18" fill="#2a211c"/>
+          <polygon points="-26,0 26,0 0,-34" fill="#26374d"/>
+          <polygon points="-19,-11 19,-11 10,-23 -10,-23" fill="#ffffff" opacity=".92"/>
+          <polygon points="-20,-26 20,-26 0,-54" fill="#2c4059"/>
+          <polygon points="-13,-36 13,-36 7,-46 -7,-46" fill="#ffffff" opacity=".92"/>
+          <polygon points="-14,-47 14,-47 0,-69" fill="#26374d"/>
+          <polygon points="-7,-58 7,-58 0,-69" fill="#ffffff" opacity=".92"/>
+        </g>
+        <g transform="translate(392,492) scale(1)">
+          <rect x="-4" y="-16" width="8" height="18" fill="#2a211c"/>
+          <polygon points="-26,0 26,0 0,-34" fill="#26374d"/>
+          <polygon points="-19,-11 19,-11 10,-23 -10,-23" fill="#ffffff" opacity=".92"/>
+          <polygon points="-20,-26 20,-26 0,-54" fill="#2c4059"/>
+          <polygon points="-13,-36 13,-36 7,-46 -7,-46" fill="#ffffff" opacity=".92"/>
+          <polygon points="-14,-47 14,-47 0,-69" fill="#26374d"/>
+          <polygon points="-7,-58 7,-58 0,-69" fill="#ffffff" opacity=".92"/>
+        </g>
+        <g transform="translate(448,482) scale(1.18)">
+          <rect x="-4" y="-16" width="8" height="18" fill="#2a211c"/>
+          <polygon points="-26,0 26,0 0,-34" fill="#26374d"/>
+          <polygon points="-19,-11 19,-11 10,-23 -10,-23" fill="#ffffff" opacity=".92"/>
+          <polygon points="-20,-26 20,-26 0,-54" fill="#2c4059"/>
+          <polygon points="-13,-36 13,-36 7,-46 -7,-46" fill="#ffffff" opacity=".92"/>
+          <polygon points="-14,-47 14,-47 0,-69" fill="#26374d"/>
+          <polygon points="-7,-58 7,-58 0,-69" fill="#ffffff" opacity=".92"/>
+        </g>
+
+        <!-- фонарь -->
+        <g>
+          <circle cx="78" cy="268" r="58" fill="url(#lampGlow)"/>
+          <rect x="75" y="282" width="6" height="222" fill="#141824"/>
+          <rect x="67" y="496" width="22" height="11" rx="3" fill="#141824"/>
+          <path d="M66 258 L90 258 L86 284 L70 284 Z" fill="#ffe9a8" stroke="#141824" stroke-width="3" stroke-linejoin="round"/>
+          <ellipse cx="78" cy="270" rx="5" ry="8" fill="#ffb84d" opacity=".95"/>
+          <path d="M62 258 L78 243 L94 258 Z" fill="#141824"/>
+          <path d="M64 256 L78 244 L92 256 L87 260 L78 252 L69 260 Z" fill="#ffffff"/>
+          <rect x="74" y="284" width="8" height="7" rx="2" fill="#141824"/>
+        </g>
+
+        <!-- лавочка -->
+        <g transform="translate(364,510)">
+          <rect x="8" y="24" width="7" height="24" fill="#3a2a1e"/>
+          <rect x="69" y="24" width="7" height="24" fill="#3a2a1e"/>
+          <rect x="0" y="17" width="84" height="9" rx="4" fill="#7a4e2c"/>
+          <rect x="0" y="0" width="84" height="9" rx="4" fill="#8a5a34"/>
+          <rect x="2" y="-6" width="80" height="6" rx="3" fill="#ffffff" opacity=".92"/>
+        </g>
+
+        <!-- тени под ногами -->
+        <g class="move move-boy"><ellipse cx="192" cy="548" rx="50" ry="8" fill="#93a7cc" opacity=".4"/></g>
+        <g class="move move-girl"><ellipse cx="288" cy="548" rx="43" ry="8" fill="#93a7cc" opacity=".4"/></g>
+
+        <!-- ближняя рука девочки ПОД телами: при объятии уходит за спину мальчика -->
+        <g class="move move-girl">
+          <g class="bob bob-girl">
+            <g transform="translate(264,314)">
+              <g class="arm-inner arm-girl-left">
+                <rect x="-6.5" y="0" width="13" height="90" rx="6.5" fill="#26262e"/>
+                <circle cx="0" cy="96" r="7.5" fill="#ffe0c2"/>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- ================= МАЛЬЧИК (высокий, каштановый хвостик, обычный свитер) ================= -->
+        <g class="move move-boy">
+          <g class="bob">
+            <!-- дальняя (левая) рука -->
+            <g transform="translate(166,284)">
+              <g class="arm-inner arm-boy-left">
+                <rect x="-7" y="0" width="14" height="96" rx="7" fill="#5b7ca8"/>
+                <rect x="-7" y="86" width="14" height="12" rx="6" fill="#48678f"/>
+                <circle cx="0" cy="103" r="8" fill="#ffdcb8"/>
+              </g>
+            </g>
+
+            <!-- ноги и коричневые ботинки -->
+            <rect x="168" y="398" width="23" height="124" rx="9" fill="#33415e"/>
+            <rect x="199" y="398" width="23" height="124" rx="9" fill="#33415e"/>
+            <path d="M168 508 h23 M199 508 h23" stroke="#26324d" stroke-width="4"/>
+            <rect x="161" y="518" width="35" height="19" rx="8" fill="#7a4a2b"/>
+            <rect x="161" y="531" width="35" height="6" rx="3" fill="#5d371f"/>
+            <rect x="196" y="518" width="37" height="19" rx="8" fill="#7a4a2b"/>
+            <rect x="196" y="531" width="37" height="6" rx="3" fill="#5d371f"/>
+
+            <!-- свитер без поло и куртки -->
+            <path d="M162 272 Q192 262 222 272 L219 400 Q192 410 165 400 Z" fill="#5b7ca8"/>
+            <path d="M178 266 Q192 278 206 266 L206 277 Q192 289 178 277 Z" fill="#48678f"/>
+            <path d="M166 390 Q192 399 218 390" fill="none" stroke="#48678f" stroke-width="4" stroke-linecap="round"/>
+            <path d="M182 292 v84 M192 294 v86 M202 292 v84" fill="none" stroke="#48678f" stroke-width="2" opacity=".35"/>
+
+            <!-- шея -->
+            <rect x="184" y="248" width="16" height="22" rx="6" fill="#ffdcb8"/>
+            <ellipse cx="192" cy="254" rx="8" ry="4" fill="#f2c69a"/>
+
+            <!-- голова -->
+            <g class="head head-boy">
+              <!-- каштановый хвостик сбоку сзади, как на референсе -->
+              <g class="ponytail">
+                <path d="M174 206 C164 203 154 206 148 213 C143 219 144 226 150 230 C159 234 168 230 174 223 C177 218 177 211 174 206 Z" fill="#7d4f2a"/>
+                <path d="M152 216 q-5 1 -8 4 M151 224 q-4 2 -6 5" fill="none" stroke="#7d4f2a" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse cx="171" cy="213" rx="4.5" ry="5.5" transform="rotate(24 171 213)" fill="#26324d"/>
+              </g>
+              <!-- уши -->
+              <circle cx="166" cy="228" r="6" fill="#ffdcb8"/>
+              <circle cx="218" cy="228" r="6" fill="#ffdcb8"/>
+              <!-- лицо -->
+              <ellipse cx="192" cy="224" rx="27" ry="34" fill="#ffe0c2"/>
+              <!-- волосы -->
+              <path d="M165 236 C162 200 176 184 192 183 C210 182 222 200 219 236 C214 214 204 205 192 204 C180 205 169 215 165 236 Z" fill="#8a5a33"/>
+              <path d="M174 196 q14 -10 30 -9" fill="none" stroke="#a06c3e" stroke-width="4" stroke-linecap="round"/>
+              <!-- брови -->
+              <path d="M176 217 q7 -3 14 -1" fill="none" stroke="#5a3a20" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M194 216 q7 -2 14 1" fill="none" stroke="#5a3a20" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- глаза обычные -->
+              <g class="eyes-normal blink">
+                <ellipse cx="183" cy="226" rx="3.2" ry="5" fill="#2d2018"/>
+                <ellipse cx="201" cy="226" rx="3.2" ry="5" fill="#2d2018"/>
+              </g>
+              <!-- глаза счастливые -->
+              <g class="eyes-happy" fill="none" stroke="#2d2018" stroke-width="3" stroke-linecap="round">
+                <path d="M178 228 Q183 221 188 228"/>
+                <path d="M196 228 Q201 221 206 228"/>
+              </g>
+              <!-- нос -->
+              <path d="M194 232 q3 5 -1 8" fill="none" stroke="#d89b6a" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- рот -->
+              <path class="mouth-normal" d="M185 246 Q192 252 199 246" fill="none" stroke="#a05a3a" stroke-width="3" stroke-linecap="round"/>
+              <g class="mouth-happy">
+                <path d="M182 245 Q192 255 202 245" fill="none" stroke="#a05a3a" stroke-width="3.5" stroke-linecap="round"/>
+              </g>
+              <!-- румянец -->
+              <ellipse class="blush" cx="175" cy="238" rx="6" ry="3.5" fill="#ff9db4"/>
+              <ellipse class="blush" cx="209" cy="238" rx="6" ry="3.5" fill="#ff9db4"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- ================= ДЕВОЧКА (ниже, чёрные волосы, очки) ================= -->
+        <g class="move move-girl">
+          <g class="bob bob-girl">
+            <!-- длинные чёрные волосы сзади -->
+            <rect x="254" y="218" width="68" height="182" rx="30" fill="#1d1d23"/>
+
+            <!-- дальняя (правая) рука -->
+            <g transform="translate(312,314)">
+              <g class="arm-inner arm-girl-right">
+                <rect x="-6.5" y="0" width="13" height="86" rx="6.5" fill="#2a2a33"/>
+                <circle cx="0" cy="92" r="7.5" fill="#ffe0c2"/>
+              </g>
+            </g>
+
+            <!-- ноги в чёрных леггинсах и коричневые ботинки -->
+            <rect x="263" y="450" width="18" height="78" rx="8" fill="#1e1e26"/>
+            <rect x="289" y="450" width="18" height="78" rx="8" fill="#1e1e26"/>
+            <rect x="263" y="516" width="18" height="10" fill="#ffffff"/>
+            <rect x="289" y="516" width="18" height="10" fill="#ffffff"/>
+            <rect x="257" y="524" width="31" height="18" rx="7" fill="#7a4a2b"/>
+            <rect x="257" y="536" width="31" height="6" rx="3" fill="#5d371f"/>
+            <rect x="287" y="524" width="33" height="18" rx="7" fill="#7a4a2b"/>
+            <rect x="287" y="536" width="33" height="6" rx="3" fill="#5d371f"/>
+
+            <!-- юбка -->
+            <path d="M256 402 L320 402 L328 456 Q288 466 248 456 Z" fill="#46536e"/>
+            <path d="M256 402 L320 402 L322 414 L254 414 Z" fill="#3a4763"/>
+
+            <!-- чёрный свитер-платье -->
+            <path d="M262 302 Q288 292 314 302 L318 406 Q288 416 258 406 Z" fill="#2a2a33"/>
+            <path d="M276 298 L288 312 L300 298 L300 309 L288 321 L276 309 Z" fill="#f0f0f4"/>
+
+            <!-- шея -->
+            <rect x="280" y="284" width="15" height="18" rx="6" fill="#ffe0c2"/>
+            <ellipse cx="288" cy="290" rx="7.5" ry="4" fill="#f2c69a"/>
+
+            <!-- голова -->
+            <g class="head head-girl">
+              <!-- пряди по бокам лица -->
+              <rect x="262" y="240" width="11" height="62" rx="5.5" fill="#1d1d23"/>
+              <rect x="303" y="240" width="11" height="62" rx="5.5" fill="#1d1d23"/>
+              <!-- лицо -->
+              <ellipse cx="288" cy="260" rx="25" ry="31" fill="#ffe6cc"/>
+              <!-- прямая чёлка -->
+              <path d="M263 262 C263 232 272 224 288 224 C304 224 313 232 313 262 L304 262 L304 255 L296 262 L288 255 L280 262 L272 255 L263 262 Z" fill="#1d1d23"/>
+              <path d="M278 232 v22 M288 230 v24 M298 232 v22" fill="none" stroke="#454552" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+              <!-- брови -->
+              <path d="M269 263 q6 -3 12 -1" fill="none" stroke="#262626" stroke-width="3" stroke-linecap="round"/>
+              <path d="M295 262 q6 -2 12 1" fill="none" stroke="#262626" stroke-width="3" stroke-linecap="round"/>
+              <!-- зелёные тени на веках -->
+              <path d="M270 268 Q276 263 282 268" fill="none" stroke="#3fa66a" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+              <path d="M294 268 Q300 263 306 268" fill="none" stroke="#3fa66a" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+              <!-- глаза обычные -->
+              <g class="eyes-normal blink">
+                <ellipse cx="276" cy="267" rx="2.7" ry="4.2" fill="#241a16"/>
+                <ellipse cx="300" cy="267" rx="2.7" ry="4.2" fill="#241a16"/>
+              </g>
+              <!-- глаза счастливые -->
+              <g class="eyes-happy" fill="none" stroke="#241a16" stroke-width="2.8" stroke-linecap="round">
+                <path d="M271 269 Q276 263 281 269"/>
+                <path d="M295 269 Q300 263 305 269"/>
+              </g>
+              <!-- нос -->
+              <path d="M290 273 q2.5 4 -1 7" fill="none" stroke="#d89b6a" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- рот: закрытая улыбка, без зубов -->
+              <path class="mouth-normal" d="M283 285 Q288 289 293 285" fill="none" stroke="#a05a3a" stroke-width="2.8" stroke-linecap="round"/>
+              <g class="mouth-happy">
+                <path d="M281 284 Q288 292 295 284" fill="none" stroke="#a05a3a" stroke-width="3.2" stroke-linecap="round"/>
+              </g>
+              <!-- румянец -->
+              <ellipse class="blush" cx="269" cy="277" rx="5.5" ry="3" fill="#ff9db4"/>
+              <ellipse class="blush" cx="307" cy="277" rx="5.5" ry="3" fill="#ff9db4"/>
+              <!-- тонкие круглые очки -->
+              <g fill="rgba(255,255,255,.10)" stroke="#222222" stroke-width="2.5">
+                <circle cx="276" cy="266" r="10.5"/>
+                <circle cx="300" cy="266" r="10.5"/>
+              </g>
+              <path d="M286.5 265 h5" stroke="#222222" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M265.5 263 L255 258" stroke="#222222" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M310.5 263 L321 258" stroke="#222222" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- ближняя рука мальчика ПОВЕРХ: ложится на талию девочки -->
+        <g class="move move-boy">
+          <g class="bob">
+            <g transform="translate(220,284)">
+              <g class="arm-inner arm-boy-right">
+                <rect x="-7.5" y="0" width="15" height="100" rx="7.5" fill="#54739e"/>
+                <circle cx="0" cy="108" r="8.5" fill="#ffdcb8"/>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- сердечко и искорки при объятии -->
+        <g transform="translate(240,178)">
+          <g class="scene-heart">
+            <use href="#heartPath" transform="scale(1.25)" fill="#f4537f"/>
+          </g>
+        </g>
+        <g class="sparkles" fill="#ffb703">
+          <path d="M202 146 L205 155 L214 158 L205 161 L202 170 L199 161 L190 158 L199 155 Z"/>
+          <path d="M282 188 L284.5 195.5 L292 198 L284.5 200.5 L282 208 L279.5 200.5 L272 198 L279.5 195.5 Z"/>
+          <path d="M242 123 L244 130 L251 132 L244 134 L242 141 L240 134 L233 132 L240 130 Z"/>
+        </g>
+      </svg>
+      <div class="burst-layer" id="burstLayer"></div>
+    </div>
+
+    <div class="names">
+      <div class="name-field">
+        <input class="name-input" id="boyName" maxlength="16" placeholder="Клевер" aria-label="Имя Клевера">
+        <div class="hint">нажми, чтобы изменить</div>
+      </div>
+      <svg class="mini-heart" width="22" height="20" viewBox="-25 -22 50 42" aria-hidden="true">
+        <path d="M0 16 C -3 10 -20 4 -20 -6 C -20 -14 -13 -19 -6 -17 C -2 -16 0 -12 0 -9 C 0 -12 2 -16 6 -17 C 13 -19 20 -14 20 -6 C 20 4 3 10 0 16 Z" fill="#f4537f"/>
+      </svg>
+      <div class="name-field">
+        <input class="name-input" id="girlName" maxlength="16" placeholder="Хейло" aria-label="Имя Хейло">
+        <div class="hint">нажми, чтобы изменить</div>
+      </div>
+    </div>
+
+    <div class="pair-bar">
+      <div class="conn"><span class="dot" id="connDot"></span><span id="connText">подключение к серверу…</span></div>
+      <div class="pair-code">Код вашей пары: <b id="pairCode">—</b>
+        <button type="button" class="small-btn" id="copyLinkBtn">скопировать ссылку для двоих</button>
+      </div>
+      <div class="join-row">
+        <input class="join-input" id="joinCode" maxlength="10" placeholder="Код партнёра" aria-label="Код партнёра">
+        <button type="button" class="small-btn" id="joinBtn">войти по коду</button>
+      </div>
+      <div class="pair-hint">Отправь ссылку или код партнёру — и ваши объятия будут прилетать друг другу на оба телефона</div>
+    </div>
+  </div>
+
+  <button class="hug-btn" id="hugBtn" type="button">
+    <svg viewBox="-25 -22 50 42" aria-hidden="true">
+      <path d="M0 16 C -3 10 -20 4 -20 -6 C -20 -14 -13 -19 -6 -17 C -2 -16 0 -12 0 -9 C 0 -12 2 -16 6 -17 C 13 -19 20 -14 20 -6 C 20 4 3 10 0 16 Z" fill="#ffffff"/>
+    </svg>
+    <span id="hugBtnText">Обнять</span>
+  </button>
+
+  <div class="counter">
+    <span class="counter-label">Объятий</span>
+    <span class="counter-value" id="countValue" aria-live="polite">0</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="stat-label">Клевер обнял Хейло</span><span class="stat-value" id="countFromBoy">0</span></div>
+    <div class="stat"><span class="stat-label">Хейло обняла Клевера</span><span class="stat-value" id="countFromGirl">0</span></div>
+  </div>
+
+  <p class="phrase" id="phrase">Нажми кнопку — они уже скучают друг по другу</p>
+  <button class="reset-btn" id="resetBtn" type="button">сбросить счётчик</button>
+
+  <footer>Выбери, кто ты — Клевер или Хейло, — и отправь ссылку второму</footer>
+</div>
+
+<script>
+  (function () {
+    var scene       = document.getElementById('scene');
+    var stage       = document.getElementById('stage');
+    var hugBtn      = document.getElementById('hugBtn');
+    var countEl     = document.getElementById('countValue');
+    var phraseEl    = document.getElementById('phrase');
+    var burstLayer  = document.getElementById('burstLayer');
+    var resetBtn    = document.getElementById('resetBtn');
+    var boyNameInp  = document.getElementById('boyName');
+    var girlNameInp = document.getElementById('girlName');
+    var snowLayer   = document.getElementById('snowLayer');
+    var countFromBoyEl  = document.getElementById('countFromBoy');
+    var countFromGirlEl = document.getElementById('countFromGirl');
+    var hugBtnText  = document.getElementById('hugBtnText');
+    var toastEl     = document.getElementById('toast');
+    var connDot     = document.getElementById('connDot');
+    var connText    = document.getElementById('connText');
+    var pairCodeEl  = document.getElementById('pairCode');
+    var copyLinkBtn = document.getElementById('copyLinkBtn');
+    var joinCodeInp = document.getElementById('joinCode');
+    var joinBtn     = document.getElementById('joinBtn');
+    var roleBoyBtn  = document.getElementById('roleBoy');
+    var roleGirlBtn = document.getElementById('roleGirl');
+
+    var BOY_KEY   = 'hug-app-boy-name';
+    var GIRL_KEY  = 'hug-app-girl-name';
+    var ROLE_KEY  = 'hug-app-role';
+    var PAIR_KEY  = 'hug-app-pair-code';
+    var LOCAL_BOY_KEY  = 'hug-app-local-from-boy';
+    var LOCAL_GIRL_KEY = 'hug-app-local-from-girl';
+
+    function makePairCode() {
+      var alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      var code = '';
+      for (var i = 0; i < 6; i++) code += alphabet[Math.floor(Math.random() * alphabet.length)];
+      return code;
+    }
+    function loadPairCode() {
+      var fromHash = (location.hash.match(/pair=([A-Za-z0-9_-]+)/) || [])[1];
+      if (fromHash) {
+        var c = fromHash.toUpperCase();
+        localStorage.setItem(PAIR_KEY, c);
+        return c;
+      }
+      var saved = localStorage.getItem(PAIR_KEY);
+      if (!saved) {
+        saved = makePairCode();
+        localStorage.setItem(PAIR_KEY, saved);
+      }
+      return saved;
+    }
+
+    var pairCode  = loadPairCode();
+    var role      = localStorage.getItem(ROLE_KEY) || ''; /* 'boy' | 'girl' | '' */
+    var clientId  = 'c' + Math.random().toString(36).slice(2, 10);
+    var serverOnline = false;
+    var eventSource  = null;
+    var fromBoy  = 0;
+    var fromGirl = 0;
+    var count = 0;
+    var savedBoyName  = localStorage.getItem(BOY_KEY);
+    var savedGirlName = localStorage.getItem(GIRL_KEY);
+    boyNameInp.value  = (!savedBoyName  || savedBoyName  === 'Он')  ? 'Клевер' : savedBoyName;
+    girlNameInp.value = (!savedGirlName || savedGirlName === 'Она') ? 'Хейло'  : savedGirlName;
+
+    var hugTimer = null;
+    var audioCtx = null;
+
+    var HEART_PATH = 'M0 16 C -3 10 -20 4 -20 -6 C -20 -14 -13 -19 -6 -17 C -2 -16 0 -12 0 -9 C 0 -12 2 -16 6 -17 C 13 -19 20 -14 20 -6 C 20 4 3 10 0 16 Z';
+    var COLORS = ['#f4537f', '#ff8fae', '#ffb3c6', '#e75480', '#ff6b9d', '#ffc2d1'];
+
+    /* снег на сцене */
+    var NS = 'http://www.w3.org/2000/svg';
+    for (var i = 0; i < 34; i++) {
+      var flake = document.createElementNS(NS, 'circle');
+      flake.setAttribute('cx', (Math.random() * 480).toFixed(1));
+      flake.setAttribute('cy', -10);
+      flake.setAttribute('r', (1.4 + Math.random() * 2.3).toFixed(1));
+      flake.setAttribute('fill', '#ffffff');
+      flake.setAttribute('opacity', (0.35 + Math.random() * 0.6).toFixed(2));
+      flake.setAttribute('class', 'snowflake');
+      flake.style.animationDuration = (8 + Math.random() * 7).toFixed(1) + 's';
+      flake.style.animationDelay = (-Math.random() * 14).toFixed(1) + 's';
+      snowLayer.appendChild(flake);
+    }
+
+    function phraseFor(n) {
+      if (n === 0)   return 'Нажми кнопку — они уже скучают друг по другу';
+      if (n === 1)   return 'Первое объятие! Какое тёплое начало';
+      if (n <= 4)    return 'Им так уютно рядом…';
+      if (n <= 9)    return 'Обнимашки набирают силу!';
+      if (n === 10)  return 'Уже 10 объятий! Вы официально неразлучны';
+      if (n <= 24)   return 'Каждое объятие — как маленькое признание в любви';
+      if (n === 25)  return '25 объятий! Целая коллекция тепла';
+      if (n <= 49)   return 'Так держать! Ещё крепче!';
+      if (n === 50)  return '50 объятий! Полсотни причин улыбаться';
+      if (n <= 99)   return 'Вы — чемпионы по обнимашкам';
+      if (n === 100) return '100 объятий! Это уже любовь с рекордом';
+      return 'Больше 100 объятий — и это только начало!';
+    }
+
+    function totalCount() { return fromBoy + fromGirl; }
+
+    function popEl(el) {
+      el.classList.remove('pop');
+      void el.offsetWidth; /* перезапуск анимации */
+      el.classList.add('pop');
+    }
+
+    function render(popBoy, popGirl) {
+      count = totalCount();
+      countEl.textContent = count;
+      countFromBoyEl.textContent = fromBoy;
+      countFromGirlEl.textContent = fromGirl;
+      phraseEl.textContent = phraseFor(count);
+      if (popBoy) popEl(countFromBoyEl);
+      if (popGirl) popEl(countFromGirlEl);
+      if (popBoy || popGirl) popEl(countEl);
+    }
+
+    /* ---------- состояние, роль, подключение ---------- */
+
+    function applyState(st, animateFrom) {
+      if (!st) return;
+      fromBoy  = st.fromBoy | 0;
+      fromGirl = st.fromGirl | 0;
+      render(animateFrom === 'boy', animateFrom === 'girl');
+    }
+
+    function loadLocalCounts() {
+      fromBoy  = parseInt(localStorage.getItem(LOCAL_BOY_KEY) || '0', 10) || 0;
+      fromGirl = parseInt(localStorage.getItem(LOCAL_GIRL_KEY) || '0', 10) || 0;
+    }
+
+    function localReset() {
+      fromBoy = 0;
+      fromGirl = 0;
+      localStorage.setItem(LOCAL_BOY_KEY, '0');
+      localStorage.setItem(LOCAL_GIRL_KEY, '0');
+      render(false, false);
+    }
+
+    function updateRoleUI() {
+      roleBoyBtn.classList.toggle('active', role === 'boy');
+      roleGirlBtn.classList.toggle('active', role === 'girl');
+      hugBtnText.textContent = role === 'boy' ? 'Обнять Хейло' : role === 'girl' ? 'Обнять Клевера' : 'Обнять';
+    }
+
+    function setRole(newRole) {
+      role = newRole;
+      localStorage.setItem(ROLE_KEY, role);
+      updateRoleUI();
+      showToast(role === 'boy' ? 'Ты — Клевер. Жми «Обнять Хейло»!' : 'Ты — Хейло. Жми «Обнять Клевера»!');
+      fetchState();
+    }
+
+    var toastTimer = null;
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3800);
+    }
+
+    function setConn(online) {
+      serverOnline = online;
+      connDot.className = 'dot' + (online ? ' online' : '');
+      connText.textContent = online
+        ? 'подключено: объятия летят на оба телефона'
+        : 'режим одного устройства (сервер не найден)';
+    }
+
+    function animateHug() {
+      scene.classList.add('hugging');
+      hugBtn.classList.add('pressed');
+      clearTimeout(hugTimer);
+      hugTimer = setTimeout(function () {
+        scene.classList.remove('hugging');
+        hugBtn.classList.remove('pressed');
+      }, 2400);
+    }
+
+    function fetchState() {
+      if (location.protocol !== 'http:' && location.protocol !== 'https:') { setConn(false); return Promise.resolve(); }
+      return fetch('/api/state?pair=' + encodeURIComponent(pairCode))
+        .then(function (r) { if (!r.ok) throw new Error('bad state'); return r.json(); })
+        .then(function (res) { setConn(true); applyState(res.state || res); })
+        .catch(function () { setConn(false); });
+    }
+
+    function connectEvents() {
+      if (eventSource) { try { eventSource.close(); } catch (e) { /* noop */ } eventSource = null; }
+      if (location.protocol !== 'http:' && location.protocol !== 'https:') { setConn(false); return; }
+      try {
+        eventSource = new EventSource('/api/events?pair=' + encodeURIComponent(pairCode));
+        eventSource.onopen = function () { setConn(true); fetchState(); };
+        eventSource.onmessage = function (ev) {
+          var data;
+          try { data = JSON.parse(ev.data); } catch (e) { return; }
+          if (data.type === 'state') {
+            setConn(true);
+            applyState(data.state);
+          } else if (data.type === 'hug') {
+            setConn(true);
+            var wasMine = !!(data.clientId && data.clientId === clientId);
+            applyState(data.state, data.from);
+            if (!wasMine) {
+              animateHug();
+              playPop();
+              burstHearts(18, false);
+              showToast(data.from === 'girl' ? 'Хейло тебя обняла!' : 'Клевер тебя обнял!');
+              phraseEl.textContent = data.from === 'girl' ? 'Хейло только что тебя обняла!' : 'Клевер только что тебя обнял!';
+            }
+          } else if (data.type === 'reset') {
+            setConn(true);
+            applyState(data.state);
+            if (!(data.clientId && data.clientId === clientId)) showToast('Счётчик объятий сбросили');
+          }
+        };
+        eventSource.onerror = function () {
+          if (eventSource && eventSource.readyState === EventSource.CLOSED) setConn(false);
+        };
+      } catch (e) {
+        setConn(false);
+      }
+    }
+
+    function playPop() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        var t = audioCtx.currentTime;
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, t);
+        osc.frequency.exponentialRampToValueAtTime(940, t + 0.14);
+        gain.gain.setValueAtTime(0.12, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.22);
+      } catch (e) { /* звук — необязательная мелочь */ }
+    }
+
+    function burstHearts(nHearts, big) {
+      var rect = stage.getBoundingClientRect();
+      var cx = rect.width * 0.5;
+      var cy = rect.height * 0.36;
+      for (var i = 0; i < nHearts; i++) {
+        (function () {
+          var el = document.createElement('div');
+          el.className = 'burst-heart';
+          var size = (big ? 18 : 13) + Math.random() * 18;
+          el.style.width = size + 'px';
+          el.style.height = size + 'px';
+          el.style.left = cx + 'px';
+          el.style.top = cy + 'px';
+          var color = COLORS[Math.floor(Math.random() * COLORS.length)];
+          el.innerHTML = '<svg viewBox="-25 -22 50 42"><path d="' + HEART_PATH + '" fill="' + color + '"/></svg>';
+          burstLayer.appendChild(el);
+
+          var angle = Math.random() * Math.PI * 2;
+          var dist = (big ? 90 : 55) + Math.random() * (big ? 130 : 85);
+          var dx = Math.cos(angle) * dist;
+          var dy = Math.sin(angle) * dist * 0.75 - 45;
+          var rot = (Math.random() * 70 - 35);
+          var anim = el.animate([
+            { transform: 'translate(-50%,-50%) scale(.3) rotate(0deg)', opacity: 1 },
+            { transform: 'translate(calc(-50% + ' + dx * 0.7 + 'px), calc(-50% + ' + (dy * 0.7 - 20) + 'px)) scale(1.1) rotate(' + rot * 0.6 + 'deg)', opacity: 1, offset: .55 },
+            { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + (dy + 55) + 'px)) scale(.8) rotate(' + rot + 'deg)', opacity: 0 }
+          ], {
+            duration: 950 + Math.random() * 550,
+            easing: 'cubic-bezier(.22,.8,.36,1)'
+          });
+          anim.onfinish = function () { el.remove(); };
+        })();
+      }
+    }
+
+    function localHug() {
+      if (role === 'boy') fromBoy++; else fromGirl++;
+      localStorage.setItem(LOCAL_BOY_KEY, String(fromBoy));
+      localStorage.setItem(LOCAL_GIRL_KEY, String(fromGirl));
+      render(role === 'boy', role === 'girl');
+    }
+
+    function postHug() {
+      if (location.protocol !== 'http:' && location.protocol !== 'https:') { setConn(false); localHug(); return; }
+      fetch('/api/hug', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pair: pairCode, from: role, clientId: clientId })
+      })
+        .then(function (r) { if (!r.ok) throw new Error('hug failed'); return r.json(); })
+        .then(function (res) { setConn(true); if (res.state) applyState(res.state, role); })
+        .catch(function () { setConn(false); localHug(); });
+    }
+
+    function hug() {
+      if (!role) {
+        showToast('Сначала выбери сверху, кто ты: Клевер или Хейло');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      var nextTotal = totalCount() + 1;
+      var milestone = (nextTotal % 10 === 0);
+      animateHug();
+      playPop();
+      burstHearts(milestone ? 30 : 14, milestone);
+      postHug();
+    }
+
+    hugBtn.addEventListener('click', hug);
+    stage.addEventListener('click', hug);
+
+    resetBtn.addEventListener('click', function () {
+      if (!confirm('Сбросить счётчик объятий?')) return;
+      if (location.protocol !== 'http:' && location.protocol !== 'https:') { localReset(); return; }
+      fetch('/api/reset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pair: pairCode, clientId: clientId })
+      })
+        .then(function (r) { if (!r.ok) throw new Error('reset failed'); return r.json(); })
+        .then(function (res) { if (res.state) applyState(res.state); })
+        .catch(function () { localReset(); });
+    });
+
+    boyNameInp.addEventListener('change', function () {
+      localStorage.setItem(BOY_KEY, boyNameInp.value.trim() || 'Клевер');
+      boyNameInp.value = boyNameInp.value.trim() || 'Клевер';
+    });
+    girlNameInp.addEventListener('change', function () {
+      localStorage.setItem(GIRL_KEY, girlNameInp.value.trim() || 'Хейло');
+      girlNameInp.value = girlNameInp.value.trim() || 'Хейло';
+    });
+
+    /* фоновые всплывающие сердечки */
+    var bg = document.getElementById('bgHearts');
+    var positions = [5, 14, 26, 82, 91, 70, 38, 56];
+    positions.forEach(function (left, i) {
+      var s = document.createElementNS(NS, 'svg');
+      var size = 14 + (i % 4) * 7;
+      s.setAttribute('viewBox', '-25 -22 50 42');
+      s.setAttribute('width', size);
+      s.setAttribute('height', size);
+      s.style.left = left + '%';
+      s.style.top = (96 + (i % 3) * 4) + '%';
+      s.style.animationDuration = (11 + i * 2.3) + 's';
+      s.style.animationDelay = (-i * 2.7) + 's';
+      s.innerHTML = '<path d="' + HEART_PATH + '" fill="' + COLORS[i % COLORS.length] + '"/>';
+      bg.appendChild(s);
+    });
+
+    /* ---------- инициализация: роль, код пары, подключение ---------- */
+    pairCodeEl.textContent = pairCode;
+    updateRoleUI();
+
+    roleBoyBtn.addEventListener('click', function () { setRole('boy'); });
+    roleGirlBtn.addEventListener('click', function () { setRole('girl'); });
+
+    copyLinkBtn.addEventListener('click', function () {
+      var link = location.href.split('#')[0] + '#pair=' + pairCode;
+      function done() { showToast('Ссылка для двоих скопирована — отправь её партнёру'); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(done).catch(function () { prompt('Скопируй ссылку для двоих:', link); });
+      } else {
+        prompt('Скопируй ссылку для двоих:', link);
+      }
+    });
+
+    joinBtn.addEventListener('click', function () {
+      var code = joinCodeInp.value.trim().toUpperCase();
+      if (code.length < 4) { showToast('Введи код партнёра'); return; }
+      pairCode = code;
+      localStorage.setItem(PAIR_KEY, code);
+      pairCodeEl.textContent = code;
+      location.hash = 'pair=' + code;
+      connectEvents();
+      fetchState();
+      showToast('Теперь ты в паре по коду ' + code);
+    });
+
+    loadLocalCounts();
+    render(false, false);
+    connectEvents();
+    fetchState();
+    setInterval(function () { if (serverOnline) fetchState(); }, 20000);
+  })();
+</script>
+</body>
+</html>

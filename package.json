@@ -1,0 +1,12 @@
+{
+  "name": "obnimashki-dlya-dvoih",
+  "version": "1.0.0",
+  "description": "Приложение «Обнимашки» для двоих: объятия прилетают на оба телефона через интернет",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
